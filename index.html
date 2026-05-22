@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShowUp — Find Every Local Performance Near You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf8f5;--linen:#f4f0e8;--linen2:#ede8dc;--linen3:#e0d9cc;--blush:#e8c4b8;--bd:#c4907f;--bl:#f5ede9;--sage:#8fa98a;--sd:#637a5e;--sl:#edf2eb;--stone:#9e9589;--st2:#6e6760;--ink:#2a2520;--ink2:#4a443d;--gold:#c9a96e;--gl:#f7f0e3;--r:6px;--rlg:16px;--rxl:24px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;font-size:15px;overflow-x:hidden}
+.skip-link{position:absolute;top:-100%;left:1rem;background:var(--bd);color:#fff;padding:.5rem 1rem;border-radius:var(--r);font-weight:600;z-index:9999;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+*:focus-visible{outline:2px solid var(--bd);outline-offset:3px;border-radius:2px}
+.page{display:none}.page.active{display:block}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(250,248,245,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linen3);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{text-decoration:none;display:flex;align-items:baseline;gap:.2rem;cursor:pointer}
+.logo-main{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.65rem;color:var(--ink)}
+.logo-script{font-family:'Dancing Script',cursive;font-size:1rem;color:var(--bd)}
+.nav-links{display:flex;gap:0;list-style:none;align-items:center}
+.nav-links a,.nav-links button{color:var(--st2);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:.4rem 1rem;border-radius:99px;transition:color .2s,background .2s;background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif}
+.nav-links a:hover,.nav-links button:hover{color:var(--ink);background:var(--linen)}
+.nav-cta-btn{background:var(--ink)!important;color:var(--cream)!important;border-radius:99px!important;margin-left:.5rem;padding:.4rem 1rem!important;border:none!important;font-family:'Jost',sans-serif!important;font-size:.78rem!important;font-weight:500!important;letter-spacing:1.5px!important;text-transform:uppercase!important;cursor:pointer!important}
+.nav-cta-btn:hover{background:var(--ink2)!important}
+.nav-avatar{width:26px;height:26px;border-radius:50%;background:var(--blush);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:600;color:var(--ink);font-family:'Cormorant Garamond',serif;vertical-align:middle;margin-right:4px}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 2rem;border-radius:99px;font-family:'Jost',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:all .2s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--ink);color:var(--cream);border-color:var(--ink)}.btn-p:hover{background:var(--ink2)}
+.btn-o{background:transparent;color:var(--ink);border-color:var(--linen3)}.btn-o:hover{border-color:var(--ink)}
+.btn-sm{padding:.45rem 1.25rem;font-size:.7rem}
+
+/* SECTIONS */
+.sw{max-width:1080px;margin:0 auto;padding:5rem 2rem}
+.sb{background:var(--linen)}.sb2{background:var(--linen2)}
+.kicker{font-size:.68rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--stone);margin-bottom:.6rem;display:flex;align-items:center;gap:.75rem}
+.kicker::after{content:'';flex:1;max-width:40px;height:1px;background:var(--linen3)}
+.stitle{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,4.5vw,3rem);line-height:1.1;color:var(--ink);margin-bottom:.5rem}
+.stitle em{font-style:italic;color:var(--bd)}
+.ssub{font-size:.9rem;color:var(--stone);max-width:440px;font-weight:300;line-height:1.9;margin-bottom:3rem}
+
+/* HERO */
+#hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6rem 2rem 5rem;text-align:center}
+.h-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--linen3));margin:0 auto 2rem}
+.h-eye{font-size:.7rem;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:var(--stone);margin-bottom:1.5rem}
+.h-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3.2rem,9vw,6.5rem);line-height:1;color:var(--ink);margin-bottom:.4rem}
+.h-title em{font-style:italic;color:var(--bd)}
+.h-script{font-family:'Dancing Script',cursive;font-size:clamp(1.6rem,4vw,3rem);color:var(--sd);display:block;margin-bottom:2rem}
+.h-sub{font-size:1rem;color:var(--st2);max-width:460px;margin:0 auto 3rem;font-weight:300;line-height:1.8}
+.h-acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.h-pills{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:4rem}
+.h-pill{display:flex;align-items:center;gap:.5rem;background:var(--linen);border:1px solid var(--linen3);border-radius:99px;padding:.4rem 1.1rem;font-size:.75rem;color:var(--st2)}
+
+@media(max-width:680px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-logo" onclick="showPage('home')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')showPage('home')" aria-label="ShowUp home">
+    <span class="logo-main">ShowUp</span>
+    <span class="logo-script">perform</span>
+  </div>
+  <ul class="nav-links" role="list">
+    <li><a href="#" onclick="showPage('home');return false">Shows</a></li>
+    <li><a href="#" onclick="showPage('mission');return false">Our Mission</a></li>
+    <li><a href="#" onclick="showPage('listed');return false">Get Listed</a></li>
+  </ul>
+</nav>
+
+<main id="main">
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <header id="hero" role="banner">
+    <div class="h-line" aria-hidden="true"></div>
+    <p class="h-eye">Vista, CA · All ages · Always free</p>
+    <h1 class="h-title">Every <em>stage.</em><br>Every performer.</h1>
+    <span class="h-script">dance · musicals · voice</span>
+    <p class="h-sub">From first recitals to opening nights — ShowUp finds every local dance performance, musical, and vocal show near you.</p>
+    <div class="h-acts">
+      <button class="btn btn-p" onclick="showPage('listed')">Get Listed</button>
+      <button class="btn btn-o" onclick="showPage('home')">Browse Shows</button>
+    </div>
+    <div class="h-pills">
+      <span class="h-pill">✓ Browse Performances</span>
+      <span class="h-pill">✓ Save Favorites</span>
+      <span class="h-pill">✓ Play ShowUp Trivia</span>
+    </div>
+  </header>
+</div>
+
+<!-- MISSION -->
+<div id="page-mission" class="page">
+  <section class="sw" style="text-align:center;">
+    <h2 class="stitle">Our <em>Mission</em></h2>
+    <p class="ssub">We believe every performance deserves an audience. ShowUp connects performers and their communities.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem;">
+      <div style="padding:2rem;background:#fff;border-radius:16px;border:1px solid #e0d9cc;">
+        <span style="font-size:2.5rem;display:block;margin-bottom:1rem;">🎭</span>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;margin-bottom:.5rem;">Accessible</h3>
+        <p style="font-size:.83rem;color:#6e6760;line-height:1.8;">Find shows without apps, paywalls, or confusion</p>
+      </div>
+      <div style="padding:2rem;background:#fff;border-radius:16px;border:1px solid #e0d9cc;">
+        <span style="font-size:2.5rem;display:block;margin-bottom:1rem;">🌟</span>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;margin-bottom:.5rem;">Community</h3>
+        <p style="font-size:.83rem;color:#6e6760;line-height:1.8;">Support your local arts and performers</p>
+      </div>
+      <div style="padding:2rem;background:#fff;border-radius:16px;border:1px solid #e0d9cc;">
+        <span style="font-size:2.5rem;display:block;margin-bottom:1rem;">🎪</span>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;margin-bottom:.5rem;">Inclusive</h3>
+        <p style="font-size:.83rem;color:#6e6760;line-height:1.8;">All performers, all genres, all stages welcome</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GET LISTED -->
+<div id="page-listed" class="page">
+  <section class="sw" style="text-align:center;">
+    <p style="font-size:.7rem;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#9e9589;margin-bottom:1rem;">Performer? Artist?</p>
+    <h2 class="stitle">Get Your Show <em>Listed</em></h2>
+    <p class="ssub">Reach your community and grow your audience. List your performances on ShowUp for free.</p>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;">
+      <div style="background:#fff;border:1px solid #e0d9cc;border-radius:24px;overflow:hidden;text-align:left;">
+        <div style="padding:2rem 2rem 1.5rem;border-bottom:1px solid #e0d9cc;">
+          <span style="font-size:2rem;display:block;margin-bottom:1rem;">📋</span>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;margin-bottom:.4rem;">Create Your Profile</h3>
+          <p style="font-size:.83rem;color:#9e9589;line-height:1.8;font-weight:300;">Sign up and create your performer profile in minutes</p>
+        </div>
+        <ul style="list-style:none;padding:1.25rem 2rem;border-bottom:1px solid #e0d9cc;">
+          <li style="font-size:.8rem;color:#4a443d;padding:.35rem 0;display:flex;align-items:center;gap:.6rem;">— Your name & bio</li>
+          <li style="font-size:.8rem;color:#4a443d;padding:.35rem 0;display:flex;align-items:center;gap:.6rem;">— Performance type</li>
+          <li style="font-size:.8rem;color:#4a443d;padding:.35rem 0;display:flex;align-items:center;gap:.6rem;">— Contact & social links</li>
+        </ul>
+      </div>
+      
+      <div style="background:#fff;border:1px solid #e0d9cc;border-radius:24px;overflow:hidden;text-align:left;">
+        <div style="padding:2rem 2rem 1.5rem;border-bottom:1px solid #e0d9cc;">
+          <span style="font-size:2rem;display:block;margin-bottom:1rem;">📅</span>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;margin-bottom:.4rem;">Add Your Shows</h3>
+          <p style="font-size:.83rem;color:#9e9589;line-height:1.8;font-weight:300;">Submit your performance dates and details</p>
+        </div>
+        <ul style="list-style:none;padding:1.25rem 2rem;border-bottom:1px solid #e0d9cc;">
+          <li style="font-size:.8rem;color:#4a443d;padding:.35rem 0;display:flex;align-items:center;gap:.6rem;">— Date & time</li>
+          <li style="font-size:.8rem;color:#4a443d;padding:.35rem 0;display:flex;align-items:center;gap:.6rem;">— Location & venue</li>
+          <li style="font-size:.8rem;color:#4a443d;padding:.35rem 0;display:flex;align-items:center;gap:.6rem;">— Performance details</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div style="text-align:center;margin-top:3rem;">
+      <button class="btn btn-p" onclick="alert('Create Account - Coming Soon!')">Create Account</button>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<script>
+function showPage(pageName) {
+  const pages = document.querySelectorAll('.page');
+  pages.forEach(p => p.classList.remove('active'));
+  const targetPage = document.getElementById('page-' + pageName);
+  if (targetPage) {
+    targetPage.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+</script>
+
+</body>
+</html>
